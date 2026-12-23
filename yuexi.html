@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>小区信息查询</title>
+<style>
+  :root {
+    --accent: #3f7ea6;
+    --accent-soft: #eaf2f8;
+    --text: #26333d;
+    --muted: #7b8a96;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue",
+                 Arial, sans-serif;
+    background: linear-gradient(180deg, #f8fbfd 0%, #eef4f8 100%);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 36px 18px 48px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 22px 10px 18px;
+    background: #ffffff;
+    border: 1px solid rgba(63, 126, 166, .08);
+    border-radius: 18px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 10px rgba(63, 126, 166, .10),
+                0 1px 2px rgba(63, 126, 166, .06);
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .card:active {
+    transform: scale(.97);
+    background: #f8fbfd;
+    box-shadow: 0 1px 5px rgba(63, 126, 166, .14);
+  }
+
+  .icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .icon svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+  }
+
+  .name {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  /* 更窄的屏幕：自动切换为单列，卡片变为横向排布 */
+  @media (max-width: 360px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .card {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      flex: 0 0 auto;
+    }
+    .icon svg {
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(63, 126, 166, .16);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>小区信息查询</h1>
+      <p class="subtitle">请选择要查询的小区</p>
+    </header>
+
+    <nav class="grid">
+      <!-- 槿樾 -->
+      <a class="card"
+         href="https://www.kdocs.cn/etapps/query/q/9woaUSHz"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="槿樾">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 22.5 24 8l17 14.5"/>
+            <path d="M11.5 21v18h25V21"/>
+            <path d="M20 39V28h8v11"/>
+          </svg>
+        </span>
+        <span class="name">槿樾</span>
+      </a>
+
+      <!-- 楠樾 -->
+      <a class="card"
+         href="https://www.kdocs.cn/etapps/query/q/VnY1EMo0"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="楠樾">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 40V12a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v28"/>
+            <path d="M29 40V22h6a2 2 0 0 1 2 2v16"/>
+            <path d="M8 40h32"/>
+            <path d="M16.5 16h8M16.5 22h8M16.5 28h8"/>
+          </svg>
+        </span>
+        <span class="name">楠樾</span>
+      </a>
+
+      <!-- 柏樾 -->
+      <a class="card"
+         href="https://www.kdocs.cn/etapps/query/q/S5qawy3g"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="柏樾">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 23 24 9l16 14"/>
+            <path d="M12 22v17h24V22"/>
+            <path d="M16.5 39v-9h7v9"/>
+            <path d="M27 26.5h5v5h-5z"/>
+          </svg>
+        </span>
+        <span class="name">柏樾</span>
+      </a>
+
+      <!-- 檀樾 -->
+      <a class="card"
+         href="https://www.kdocs.cn/etapps/query/q/E2UHF15u"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="檀樾">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="12" y="9" width="24" height="30" rx="2.5"/>
+            <path d="M8 40h32"/>
+            <path d="M18 16h4M26 16h4M18 23h4M26 23h4M18 30h4M26 30h4"/>
+          </svg>
+        </span>
+        <span class="name">檀樾</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>
